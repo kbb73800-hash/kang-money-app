@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101828" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Kang Money" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Kang Money Plan</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <style>
+    :root{
+      --bg:#0b1220; --card:#121a2b; --card2:#172033; --text:#f8fafc; --muted:#94a3b8;
+      --line:rgba(255,255,255,.09); --green:#22c55e; --red:#ef4444; --yellow:#f59e0b; --blue:#38bdf8; --purple:#a78bfa;
+      --shadow:0 18px 45px rgba(0,0,0,.28); --radius:22px; --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC","PingFang SC",Arial,sans-serif;}
+    body{min-height:100vh;overflow-x:hidden;}
+    button,input,select,textarea{font:inherit}
+    button{border:0;cursor:pointer}
+    .app{max-width:520px;margin:0 auto;min-height:100vh;padding:16px 14px calc(92px + var(--safe-bottom));position:relative;}
+    .topbar{position:sticky;top:0;z-index:5;margin:-16px -14px 12px;padding:18px 14px 12px;background:linear-gradient(180deg,rgba(11,18,32,.98),rgba(11,18,32,.72));backdrop-filter:blur(12px);}
+    .brand{display:flex;align-items:center;gap:12px;}
+    .logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#38bdf8,#22c55e);display:grid;place-items:center;font-weight:900;color:#07111f;box-shadow:var(--shadow)}
+    h1{font-size:22px;line-height:1.1;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:4px}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:7px 10px;color:var(--muted);font-size:12px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid{display:grid;gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:15px}.card.flat{box-shadow:none}.hero{padding:18px;background:radial-gradient(circle at 10% 0%,rgba(56,189,248,.22),transparent 35%),radial-gradient(circle at 90% 0%,rgba(34,197,94,.18),transparent 38%),linear-gradient(180deg,#172033,#101827);}
+    .big{font-size:30px;font-weight:900;letter-spacing:-.04em}.money{font-variant-numeric:tabular-nums}.label{color:var(--muted);font-size:12px}.small{font-size:12px;color:var(--muted);line-height:1.45}.title{font-size:16px;font-weight:850}.section-title{font-size:15px;font-weight:850;margin:18px 2px 8px}.danger{color:var(--red)}.ok{color:var(--green)}.warn{color:var(--yellow)}.blue{color:var(--blue)}.purple{color:var(--purple)}
+    .progress{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin:10px 0 4px}.bar{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--green));width:0%}.bar.red{background:linear-gradient(90deg,#fb7185,var(--red))}.bar.yellow{background:linear-gradient(90deg,#fbbf24,var(--yellow))}.bar.purple{background:linear-gradient(90deg,#c084fc,var(--purple))}
+    .alert{padding:12px 13px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:13px;line-height:1.45}.alert.red{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}.alert.green{background:rgba(34,197,94,.11);border-color:rgba(34,197,94,.30)}.alert.yellow{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}
+    .tabs{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:20;width:min(520px,100vw);padding:8px 10px calc(8px + var(--safe-bottom));background:rgba(11,18,32,.88);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.tab{background:transparent;color:var(--muted);border-radius:16px;padding:8px 4px;font-size:11px;display:grid;gap:3px;place-items:center}.tab span{font-size:19px}.tab.active{background:rgba(255,255,255,.08);color:var(--text)}
+    .screen{display:none;animation:fade .18s ease}.screen.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+    .btn{border-radius:16px;padding:12px 14px;background:#f8fafc;color:#0b1220;font-weight:850;min-height:44px}.btn.secondary{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}.btn.danger{background:rgba(239,68,68,.16);color:#fecaca;border:1px solid rgba(239,68,68,.35)}.btn.full{width:100%}.btn.smallbtn{padding:8px 10px;min-height:auto;font-size:12px;border-radius:12px}
+    input,select,textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;color:var(--text);padding:12px 13px;outline:none;min-height:46px}select option{background:#111827;color:white}textarea{min-height:76px;resize:vertical}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}
+    .check{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.check:last-child{border-bottom:0}.check input{width:22px;height:22px;min-height:auto;accent-color:var(--green);margin-top:1px}.check b{font-size:14px}.check p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.35}
+    .list{display:grid;gap:9px}.item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.item .left{min-width:0}.item .name{font-weight:750;font-size:14px}.item .meta{font-size:12px;color:var(--muted);margin-top:3px;word-break:break-word}.tag{border-radius:999px;padding:4px 8px;font-size:11px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.tag.red{color:#fecaca;border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.12)}.tag.green{color:#bbf7d0;border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.10)}.tag.yellow{color:#fde68a;border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.12)}
+    .modal{position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.92);display:none;place-items:center;padding:24px}.modal.show{display:grid}.lockcard{width:min(420px,100%);background:linear-gradient(180deg,#182235,#0f172a);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:var(--shadow)}
+    .hidden{display:none!important}.monthRow{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center}.divider{height:1px;background:var(--line);margin:12px 0}.mono{font-variant-numeric:tabular-nums}.kbd{font-size:11px;border:1px solid var(--line);border-radius:8px;padding:2px 6px;color:var(--muted);background:rgba(255,255,255,.05)}
+    @media (max-width:360px){.big{font-size:26px}.card{padding:13px}.grid2{gap:9px}.app{padding-left:10px;padding-right:10px}.topbar{margin-left:-10px;margin-right:-10px}.title{font-size:15px}}
+    @media (min-width:740px){.app{padding-top:22px}.tabs{border-radius:26px 26px 0 0}.topbar{border-radius:0 0 22px 22px}}
+  </style>
+</head>
+<body>
+  <div id="lockModal" class="modal">
+    <div class="lockcard">
+      <div class="brand" style="margin-bottom:18px"><div class="logo">K</div><div><h1>Kang Money</h1><div class="sub">私人理财打卡 App</div></div></div>
+      <div id="pinArea">
+        <div class="field"><label>输入 PIN 解锁</label><input id="pinInput" type="password" inputmode="numeric" placeholder="例如 1234" /></div>
+        <button class="btn full" style="margin-top:12px" onclick="unlockApp()">解锁</button>
+        <button class="btn danger full" style="margin-top:10px" onclick="forgotPin()">忘记 PIN：清空本机资料</button>
+        <p class="small">PIN 只是在这个手机浏览器里保护隐私，不是银行级加密。换手机前请先导出备份。</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="app">
+    <div class="topbar">
+      <div class="row">
+        <div class="brand"><div class="logo">K</div><div><h1>Kang Money</h1><div class="sub">收入可调整 · Shopee 清债计划</div></div></div>
+        <button class="pill" onclick="showTab('settings')">⚙️</button>
+      </div>
+    </div>
+
+    <section id="home" class="screen active">
+      <div class="card hero">
+        <div class="row"><div><div class="label">本月可用剩余估算</div><div id="homeRemain" class="big money">RM0.00</div></div><span id="homeStatus" class="tag">Loading</span></div>
+        <div class="progress"><div id="remainBar" class="bar"></div></div>
+        <div id="homeAlert" class="alert yellow" style="margin-top:12px">正在读取你的计划...</div>
+      </div>
+
+      <div class="grid2" style="margin-top:12px">
+        <div class="card flat"><div class="label">紧急 Fund</div><div id="emergencyNow" class="big money">RM0</div><div class="progress"><div id="emergencyBar" class="bar"></div></div><div id="emergencyText" class="small">目标 RM6,012</div></div>
+        <div class="card flat"><div class="label">Moomoo 本金</div><div id="investNow" class="big money">RM0</div><div class="progress"><div id="investBar" class="bar purple"></div></div><div id="investText" class="small">一年目标 RM4,350</div></div>
+      </div>
+
+      <div class="section-title">Shopee 倒数</div>
+      <div class="card">
+        <div class="row"><div><div class="label">下个月 Shopee 应还</div><div id="nextShopee" class="big money">RM0.00</div></div><div class="pill"><span id="shopeeMonthsLeft">0</span> 期剩</div></div>
+        <div class="progress"><div id="shopeeBar" class="bar yellow"></div></div>
+        <div id="shopeeText" class="small">不要新增分期，旧债会慢慢消失。</div>
+      </div>
+
+      <div class="section-title">今天纪律</div>
+      <div class="grid2">
+        <button class="btn secondary" onclick="quickExpense(10)">+ RM10</button>
+        <button class="btn secondary" onclick="quickExpense(20)">+ RM20</button>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="row"><div><div class="label">今日花费</div><div id="todaySpend" class="big money">RM0.00</div></div><div id="todayTag" class="tag green">OK</div></div>
+        <p id="todayAdvice" class="small">目标：日常 expenses 控制在 RM1,000/月。</p>
+      </div>
+    </section>
+
+    <section id="month" class="screen">
+      <div class="card">
+        <div class="field"><label>选择月份</label><select id="monthSelect" onchange="renderMonth()"></select></div>
+      </div>
+      <div class="section-title">本月自动计算</div>
+      <div class="card">
+        <div class="grid2">
+          <div><div class="label">本月收入</div><div id="mSalary" class="title money">RM0</div></div>
+          <div><div class="label">预计剩余</div><div id="mRemain" class="title money">RM0</div></div>
+        </div>
+        <div class="divider"></div>
+        <div class="grid2">
+          <div><div class="label">固定开销</div><div id="mFixed" class="title money">RM0</div></div>
+          <div><div class="label">Shopee</div><div id="mShopee" class="title money">RM0</div></div>
+        </div>
+        <div id="monthAlert" class="alert" style="margin-top:12px"></div>
+      </div>
+
+      <div class="section-title">填写实际金额</div>
+      <div class="card grid">
+        <div class="field"><label>本月实际收入 / Salary（不一定 RM4,000）</label><input id="actualIncome" type="number" min="0" step="0.01" placeholder="例如 4000 / 3800 / 4300" oninput="saveMonthInputs()" /></div>
+        <div class="field"><label>实际日常 Expenses</label><input id="actualExpense" type="number" min="0" step="0.01" oninput="saveMonthInputs()" /></div>
+        <div class="field"><label>实际存入 Emergency Fund</label><input id="actualEmergency" type="number" min="0" step="0.01" oninput="saveMonthInputs()" /></div>
+        <div class="field"><label>实际投入 Moomoo</label><input id="actualInvest" type="number" min="0" step="0.01" oninput="saveMonthInputs()" /></div>
+      </div>
+
+      <div class="section-title">本月打卡</div>
+      <div class="card" id="checklist"></div>
+    </section>
+
+    <section id="expenses" class="screen">
+      <div class="card">
+        <div class="row"><div><div class="label">本月日常花费</div><div id="expenseTotal" class="big money">RM0.00</div></div><span id="expenseTag" class="tag">RM1,000 目标</span></div>
+        <div class="progress"><div id="expenseBar" class="bar"></div></div>
+        <div id="expenseAdvice" class="small">每天记录小钱，月底才不会不知道钱去哪。</div>
+      </div>
+      <div class="section-title">新增花费</div>
+      <div class="card grid">
+        <div class="grid2"><div class="field"><label>日期</label><input id="expenseDate" type="date" /></div><div class="field"><label>金额</label><input id="expenseAmount" type="number" min="0" step="0.01" placeholder="RM" /></div></div>
+        <div class="field"><label>类别</label><select id="expenseCat"><option>Food</option><option>Petrol/Toll</option><option>Parking</option><option>Phone</option><option>Family</option><option>Emergency</option><option>Others</option></select></div>
+        <div class="field"><label>备注</label><input id="expenseNote" placeholder="例如 lunch / petrol" /></div>
+        <button class="btn full" onclick="addExpense()">记录花费</button>
+      </div>
+      <div class="section-title">花费记录</div>
+      <div class="card"><div id="expenseList" class="list"></div></div>
+    </section>
+
+    <section id="invest" class="screen">
+      <div class="card hero">
+        <div class="label">Moomoo 投资本金记录</div><div id="investPrincipal" class="big money">RM0.00</div>
+        <div class="progress"><div id="investProgress" class="bar purple"></div></div>
+        <div id="investAdvice" class="small">紧急 fund 未到 RM6,012 前，投资只是训练纪律，不要 all-in。</div>
+      </div>
+      <div class="section-title">新增投资</div>
+      <div class="card grid">
+        <div class="grid2"><div class="field"><label>日期</label><input id="investDate" type="date" /></div><div class="field"><label>金额</label><input id="investAmount" type="number" min="0" step="0.01" placeholder="RM" /></div></div>
+        <div class="field"><label>类型</label><select id="investType"><option>ETF / Index</option><option>Malaysia Stock</option><option>US Stock</option><option>REIT</option><option>Learning Stock</option><option>Cash Parked</option></select></div>
+        <div class="field"><label>备注</label><input id="investNote" placeholder="例如 DCA / VWRA / VOO / Maybank" /></div>
+        <button class="btn full" onclick="addInvestment()">记录投资本金</button>
+      </div>
+      <div class="section-title">投资记录</div>
+      <div class="card"><div id="investList" class="list"></div></div>
+    </section>
+
+    <section id="goals" class="screen">
+      <div class="card">
+        <div class="row"><div><div class="label">第一目标</div><div class="title">RM6,012 紧急 Fund</div></div><span id="goal1Tag" class="tag">0%</span></div>
+        <div class="progress"><div id="goal1Bar" class="bar"></div></div>
+        <div class="row" style="margin-top:10px"><div><div class="label">第二目标</div><div class="title">RM12,024 六个月安全线</div></div><span id="goal2Tag" class="tag">0%</span></div>
+        <div class="progress"><div id="goal2Bar" class="bar"></div></div>
+      </div>
+      <div class="section-title">Shopee 还款表</div>
+      <div class="card"><div id="shopeeSchedule" class="list"></div></div>
+      <div class="section-title">硬规则</div>
+      <div class="card">
+        <div class="check"><input type="checkbox" checked disabled><div><b>Emergency fund 少过 RM6,012，不大额投资</b><p>Moomoo 前期 RM100–250 是训练纪律。</p></div></div>
+        <div class="check"><input type="checkbox" checked disabled><div><b>不新增 Shopee 分期</b><p>新债会直接破坏你的现金流。</p></div></div>
+        <div class="check"><input type="checkbox" checked disabled><div><b>Salary day 先存钱</b><p>不是月底剩多少才存。</p></div></div>
+        <div class="check"><input type="checkbox" checked disabled><div><b>不用 margin / options</b><p>你现在目标是稳定，不是赌博式翻倍。</p></div></div>
+      </div>
+    </section>
+
+    <section id="settings" class="screen">
+      <div class="card grid">
+        <div class="alert yellow">先在这里设置“默认月薪”。每个月实际拿多少钱，可以去「月打卡」输入；App 会用当月实际收入重算。</div>
+        <div class="grid2"><div class="field"><label>默认月薪 / Salary</label><input id="setSalary" type="number" step="0.01" /></div><div class="field"><label>日常开销目标</label><input id="setExpenseTarget" type="number" step="0.01" /></div></div>
+        <div class="grid2"><div class="field"><label>车贷</label><input id="setCar" type="number" step="0.01" /></div><div class="field"><label>屋租</label><input id="setRent" type="number" step="0.01" /></div></div>
+        <div class="grid2"><div class="field"><label>现有 Emergency Fund</label><input id="setEmergencyStart" type="number" step="0.01" /></div><div class="field"><label>现有投资本金</label><input id="setInvestStart" type="number" step="0.01" /></div></div>
+        <button class="btn full" onclick="saveSettings()">保存设置</button>
+      </div>
+
+      <div class="section-title">隐私 PIN</div>
+      <div class="card grid">
+        <div class="field"><label>设置 / 更改 PIN</label><input id="newPin" type="password" inputmode="numeric" placeholder="4-8 位数字比较好" /></div>
+        <div class="grid2"><button class="btn" onclick="setPin()">启用 PIN</button><button class="btn danger" onclick="removePin()">关闭 PIN</button></div>
+        <p class="small">PIN 存在本机浏览器。它适合防别人随手打开看，不适合保护非常敏感资料。</p>
+      </div>
+
+      <div class="section-title">备份 / 导入</div>
+      <div class="card grid">
+        <button class="btn full secondary" onclick="exportData()">导出备份 JSON</button>
+        <textarea id="importBox" placeholder="把备份 JSON 粘贴在这里"></textarea>
+        <button class="btn full secondary" onclick="importData()">导入备份</button>
+        <button class="btn full danger" onclick="resetAll()">清空全部资料</button>
+      </div>
+
+      <div class="section-title">安装成手机 App</div>
+      <div class="card">
+        <p class="small">iPhone：Safari 打开网页 → Share → Add to Home Screen。Android：Chrome 打开网页 → ⋮ → Add to Home screen。若直接打开本地 HTML，PWA 安装能力会受限制；放到 GitHub Pages / Netlify 这种 HTTPS 后效果最好。</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="home" onclick="showTab('home')"><span>🏠</span>首页</button>
+    <button class="tab" data-tab="month" onclick="showTab('month')"><span>✅</span>月打卡</button>
+    <button class="tab" data-tab="expenses" onclick="showTab('expenses')"><span>💸</span>花费</button>
+    <button class="tab" data-tab="invest" onclick="showTab('invest')"><span>📈</span>投资</button>
+    <button class="tab" data-tab="goals" onclick="showTab('goals')"><span>🎯</span>目标</button>
+  </nav>
+
+  <script>
+    const KEY = 'kang_money_final_v1';
+    const PLAN = [
+      {key:'2026-06', label:'Jun 2026', shopee:618.90, emergencyPlan:0, investPlan:0},
+      {key:'2026-07', label:'Jul 2026', shopee:542.28, emergencyPlan:1200, investPlan:100},
+      {key:'2026-08', label:'Aug 2026', shopee:460.18, emergencyPlan:1200, investPlan:150},
+      {key:'2026-09', label:'Sep 2026', shopee:405.08, emergencyPlan:1300, investPlan:150},
+      {key:'2026-10', label:'Oct 2026', shopee:405.08, emergencyPlan:1300, investPlan:150},
+      {key:'2026-11', label:'Nov 2026', shopee:405.08, emergencyPlan:1012, investPlan:250},
+      {key:'2026-12', label:'Dec 2026', shopee:405.06, emergencyPlan:600, investPlan:500},
+      {key:'2027-01', label:'Jan 2027', shopee:393.31, emergencyPlan:600, investPlan:500},
+      {key:'2027-02', label:'Feb 2027', shopee:307.76, emergencyPlan:700, investPlan:600},
+      {key:'2027-03', label:'Mar 2027', shopee:293.02, emergencyPlan:700, investPlan:650},
+      {key:'2027-04', label:'Apr 2027', shopee:293.02, emergencyPlan:700, investPlan:650},
+      {key:'2027-05', label:'May 2027', shopee:293.00, emergencyPlan:700, investPlan:650}
+    ];
+    const DEFAULT = {settings:{salary:4000, car:504, rent:500, expenseTarget:1000, emergencyStart:0, investStart:0, pin:''}, months:{}, expenses:[], investments:[], createdAt:new Date().toISOString()};
+    let state = load();
+    function $(id){return document.getElementById(id)}
+    function money(n){return 'RM' + (Number(n||0)).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}
+    function pct(n,d){return Math.max(0,Math.min(100,d? n/d*100:0))}
+    function ym(date=new Date()){return date.toISOString().slice(0,7)}
+    function today(){return new Date().toISOString().slice(0,10)}
+    function load(){try{return {...structuredClone(DEFAULT), ...(JSON.parse(localStorage.getItem(KEY))||{})}}catch(e){return structuredClone(DEFAULT)}}
+    function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+    function getPlan(key=ym()){return PLAN.find(p=>p.key===key) || PLAN[PLAN.length-1]}
+    function monthState(key){ if(!state.months[key]) state.months[key]={checks:{}, actualIncome:null, actualExpense:null, actualEmergency:null, actualInvest:null}; if(!('actualIncome' in state.months[key])) state.months[key].actualIncome=null; return state.months[key] }
+    function sum(arr, field, filter=()=>true){return arr.filter(filter).reduce((a,b)=>a+Number(b[field]||0),0)}
+    function sameMonth(date,key){return (date||'').slice(0,7)===key}
+    function calcMonth(key){const p=getPlan(key), ms=monthState(key), s=state.settings; const income = ms.actualIncome!==null && ms.actualIncome!=='' ? Number(ms.actualIncome) : Number(s.salary); const actualExpense = ms.actualExpense!==null && ms.actualExpense!=='' ? Number(ms.actualExpense) : sum(state.expenses,'amount',e=>sameMonth(e.date,key)); const actualEmergency = ms.actualEmergency!==null && ms.actualEmergency!=='' ? Number(ms.actualEmergency) : p.emergencyPlan; const actualInvest = ms.actualInvest!==null && ms.actualInvest!=='' ? Number(ms.actualInvest) : p.investPlan; const fixed=Number(s.car)+Number(s.rent)+Number(s.expenseTarget); const actualBase=Number(s.car)+Number(s.rent)+actualExpense; const remain=income-Number(s.car)-Number(s.rent)-Number(p.shopee)-actualExpense-actualEmergency-actualInvest; return {p,ms,s,income,actualExpense,actualEmergency,actualInvest,fixed,actualBase,remain}}
+    function totalEmergency(){return Number(state.settings.emergencyStart||0)+Object.values(state.months).reduce((a,m)=>a+Number(m.actualEmergency||0),0)}
+    function totalInvest(){return Number(state.settings.investStart||0)+sum(state.investments,'amount')+Object.values(state.months).reduce((a,m)=>a+Number(m.actualInvest||0),0)}
+    function shopeeRemaining(fromKey=ym()){return PLAN.filter(p=>p.key>=fromKey).reduce((a,p)=>a+p.shopee,0)}
+    function nextPaydayDays(){const d=new Date();let y=d.getFullYear(), m=d.getMonth(); let target=new Date(y,m,27); if(d>target) target=new Date(y,m+1,27); return Math.max(0,Math.ceil((target-d)/86400000))}
+    function showTab(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id)); renderAll(false)}
+    function init(){setupMonthSelect(); $('expenseDate').value=today(); $('investDate').value=today(); checkLock(); renderAll(true); if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}}
+    function checkLock(){ if(state.settings.pin){$('lockModal').classList.add('show'); setTimeout(()=>$('pinInput').focus(),100)} }
+    function unlockApp(){ if($('pinInput').value===state.settings.pin){$('lockModal').classList.remove('show'); $('pinInput').value=''} else alert('PIN 不正确') }
+    function forgotPin(){ if(confirm('这会清空这个浏览器里的所有 Kang Money 资料。确定？')){localStorage.removeItem(KEY); location.reload()} }
+    function setupMonthSelect(){const sel=$('monthSelect'); sel.innerHTML=PLAN.map(p=>`<option value="${p.key}">${p.label}</option>`).join(''); const now=ym(); sel.value=PLAN.some(p=>p.key===now)?now:'2026-07'}
+    function renderAll(full=true){renderHome();renderMonth();renderExpenses();renderInvest();renderGoals();renderSettings()}
+    function renderHome(){const key=ym(), c=calcMonth(key), s=state.settings; const expenseMonth=sum(state.expenses,'amount',e=>sameMonth(e.date,key)); const usedExpense=c.ms.actualExpense!==null && c.ms.actualExpense!=='' ? Number(c.ms.actualExpense) : expenseMonth; const remain = c.remain; $('homeRemain').textContent=money(remain); $('remainBar').style.width=pct(Math.max(remain,0),1600)+'%'; $('homeStatus').textContent=remain<0?'爆预算':remain<300?'危险':'OK'; $('homeStatus').className='tag '+(remain<0?'red':remain<300?'yellow':'green'); let alertClass='green', msg='现金流目前 OK。继续保持：不要新增 Shopee 分期，salary day 先存钱。'; if(remain<0){alertClass='red';msg='红色提醒：本月已经超支。先暂停投资和非必要花费，检查是不是 Shopee/吃喝/Grab 爆了。'} else if(usedExpense > Number(s.expenseTarget)){alertClass='red';msg='红色提醒：日常 expenses 已经超过你的目标。接下来只花必要钱。'} else if(c.income < Number(s.salary)){alertClass='yellow';msg=`本月收入是 ${money(c.income)}，低过默认 ${money(s.salary)}，系统已经按实际收入重算。`} else if(totalEmergency()<6012){alertClass='yellow';msg='优先级：先冲 RM6,012 emergency fund，再慢慢加大 Moomoo。'} $('homeAlert').className='alert '+alertClass; $('homeAlert').textContent=msg;
+      const e=totalEmergency(), inv=totalInvest(); $('emergencyNow').textContent=money(e); $('emergencyBar').style.width=pct(e,6012)+'%'; $('emergencyText').textContent=`${pct(e,6012).toFixed(0)}% / RM6,012，第二目标 RM12,024`; $('investNow').textContent=money(inv); $('investBar').style.width=pct(inv,4350)+'%'; $('investText').textContent=`${pct(inv,4350).toFixed(0)}% / 一年目标 RM4,350`;
+      const next=PLAN.find(p=>p.key>key) || PLAN[PLAN.length-1]; const left=PLAN.filter(p=>p.key>=key).length; $('nextShopee').textContent=money(next.shopee); $('shopeeMonthsLeft').textContent=left; const paidPct=100-pct(shopeeRemaining(key), PLAN.reduce((a,p)=>a+p.shopee,0)); $('shopeeBar').style.width=paidPct+'%'; $('shopeeText').textContent=`距离下一个 27号 salary 还有 ${nextPaydayDays()} 天；Shopee 剩余约 ${money(shopeeRemaining(key))}。`;
+      const todaySpend=sum(state.expenses,'amount',e=>e.date===today()); $('todaySpend').textContent=money(todaySpend); const dailyTarget=Number(s.expenseTarget)/30; $('todayTag').textContent=todaySpend>dailyTarget?'超今日':'OK'; $('todayTag').className='tag '+(todaySpend>dailyTarget?'red':'green'); $('todayAdvice').textContent=todaySpend>dailyTarget?`今日已超过平均 RM${dailyTarget.toFixed(0)}，晚上不要再乱花。`:`今天还在纪律范围内，平均日预算约 RM${dailyTarget.toFixed(0)}。`; }
+    function renderMonth(){if(!$('monthSelect'))return; const key=$('monthSelect').value||ym(); const c=calcMonth(key), s=state.settings; $('mSalary').textContent=money(c.income); $('mFixed').textContent=money(Number(s.car)+Number(s.rent)+Number(s.expenseTarget)); $('mShopee').textContent=money(c.p.shopee); $('mRemain').textContent=money(c.remain); $('actualIncome').value=c.ms.actualIncome!==null?c.ms.actualIncome:''; $('actualExpense').value=c.ms.actualExpense!==null?c.ms.actualExpense:''; $('actualEmergency').value=c.ms.actualEmergency!==null?c.ms.actualEmergency:''; $('actualInvest').value=c.ms.actualInvest!==null?c.ms.actualInvest:''; let cls='green', text=`按本月收入 ${money(c.income)} 计算，剩余 ${money(c.remain)}。计划存 Emergency ${money(c.p.emergencyPlan)}，投资 ${money(c.p.investPlan)}。`; if(c.remain<0){cls='red'; text=`红色提醒：本月超支 ${money(Math.abs(c.remain))}。先暂停 Moomoo 和非必要消费。`} else if(c.actualExpense>Number(s.expenseTarget)){cls='red'; text=`红色提醒：日常 expenses ${money(c.actualExpense)} 已超过目标 ${money(s.expenseTarget)}。`} else if(c.remain<250){cls='yellow'; text=`本月 buffer 少过 RM250，车/生活误差会很危险。`}; $('monthAlert').className='alert '+cls; $('monthAlert').textContent=text; renderChecklist(key); }
+    function renderChecklist(key){const c=calcMonth(key); const items=[['salary',`Salary ${money(c.income)} 已收到`,'收到钱先分配，不要先花。'],['car',`车贷 ${money(c.s.car)} 已还`,'固定债务准时处理。'],['rent',`屋租 ${money(c.s.rent)} 已付`,'不要拖固定开销。'],['shopee',`Shopee ${money(c.p.shopee)} 已还`,'旧债清掉，不新增。'],['expense',`本月 expenses 控制在 ${money(c.s.expenseTarget)} 左右`,'超过就立刻进入省钱模式。'],['emergency',`Emergency fund 至少存 ${money(c.p.emergencyPlan)}`,'未到 RM6,012 前，这是第一优先。'],['invest',`Moomoo 投资 ${money(c.p.investPlan)} 左右`,'只是 DCA，不短炒。'],['noNewDebt','没有新增 Shopee / 分期','这是最重要的纪律。']]; const ms=monthState(key); $('checklist').innerHTML=items.map(([id,t,d])=>`<label class="check"><input type="checkbox" ${ms.checks[id]?'checked':''} onchange="toggleCheck('${key}','${id}',this.checked)"><div><b>${t}</b><p>${d}</p></div></label>`).join('')}
+    function toggleCheck(key,id,val){monthState(key).checks[id]=val;save();renderAll(false)}
+    function saveMonthInputs(){const key=$('monthSelect').value; const ms=monthState(key); ms.actualIncome=$('actualIncome').value; ms.actualExpense=$('actualExpense').value; ms.actualEmergency=$('actualEmergency').value; ms.actualInvest=$('actualInvest').value; save(); renderHome(); renderMonth(); renderGoals(); renderInvest()}
+    function quickExpense(amount){state.expenses.unshift({id:crypto.randomUUID(),date:today(),amount:Number(amount),cat:'Quick',note:'Quick add'}); save(); renderAll(false)}
+    function addExpense(){const amount=Number($('expenseAmount').value); if(!amount||amount<0)return alert('请输入金额'); state.expenses.unshift({id:crypto.randomUUID(),date:$('expenseDate').value||today(),amount,cat:$('expenseCat').value,note:$('expenseNote').value.trim()}); $('expenseAmount').value='';$('expenseNote').value='';save();renderAll(false)}
+    function deleteExpense(id){state.expenses=state.expenses.filter(e=>e.id!==id);save();renderAll(false)}
+    function renderExpenses(){const key=ym(); const total=sum(state.expenses,'amount',e=>sameMonth(e.date,key)); const target=Number(state.settings.expenseTarget); $('expenseTotal').textContent=money(total); $('expenseBar').style.width=pct(total,target)+'%'; $('expenseBar').className='bar '+(total>target?'red':total>target*.8?'yellow':''); $('expenseTag').textContent=total>target?'超支':`${money(target)} 目标`;  $('expenseTag').className='tag '+(total>target?'red':total>target*.8?'yellow':'green'); $('expenseAdvice').textContent=total>target?`红色提醒：已经超过 ${money(target)}，接下来只留饭钱和交通。`:`剩余日常预算 ${money(Math.max(target-total,0))}。`; const rows=state.expenses.slice(0,30); $('expenseList').innerHTML=rows.length?rows.map(e=>`<div class="item"><div class="left"><div class="name">${money(e.amount)} · ${escapeHtml(e.cat)}</div><div class="meta">${e.date} ${e.note? '· '+escapeHtml(e.note):''}</div></div><button class="btn danger smallbtn" onclick="deleteExpense('${e.id}')">删</button></div>`).join(''):'<div class="small">还没有记录。</div>'}
+    function addInvestment(){const amount=Number($('investAmount').value); if(!amount||amount<0)return alert('请输入金额'); state.investments.unshift({id:crypto.randomUUID(),date:$('investDate').value||today(),amount,type:$('investType').value,note:$('investNote').value.trim()}); $('investAmount').value='';$('investNote').value='';save();renderAll(false)}
+    function deleteInvestment(id){state.investments=state.investments.filter(e=>e.id!==id);save();renderAll(false)}
+    function renderInvest(){const inv=totalInvest(); $('investPrincipal').textContent=money(inv); $('investProgress').style.width=pct(inv,4350)+'%'; $('investAdvice').textContent=totalEmergency()<6012?'Emergency fund 未到 RM6,012：投资保持小额 DCA，先求稳。':'Emergency fund 已过第一目标：可以按计划每月 RM500–650 DCA。'; const rows=state.investments.slice(0,30); $('investList').innerHTML=rows.length?rows.map(e=>`<div class="item"><div class="left"><div class="name">${money(e.amount)} · ${escapeHtml(e.type)}</div><div class="meta">${e.date} ${e.note? '· '+escapeHtml(e.note):''}</div></div><button class="btn danger smallbtn" onclick="deleteInvestment('${e.id}')">删</button></div>`).join(''):'<div class="small">还没有投资记录。月打卡里的 Moomoo 金额也会算入本金。</div>'}
+    function renderGoals(){const e=totalEmergency(); $('goal1Bar').style.width=pct(e,6012)+'%'; $('goal1Tag').textContent=pct(e,6012).toFixed(0)+'%'; $('goal2Bar').style.width=pct(e,12024)+'%'; $('goal2Tag').textContent=pct(e,12024).toFixed(0)+'%'; const current=ym(); $('shopeeSchedule').innerHTML=PLAN.map(p=>{const paid=p.key<current; return `<div class="item"><div class="left"><div class="name">${p.label}</div><div class="meta">Shopee due ${money(p.shopee)}</div></div><span class="tag ${paid?'green':p.key===current?'yellow':''}">${paid?'过去':p.key===current?'本月':'未到'}</span></div>`}).join('')}
+    function renderSettings(){const s=state.settings; $('setSalary').value=s.salary; $('setExpenseTarget').value=s.expenseTarget; $('setCar').value=s.car; $('setRent').value=s.rent; $('setEmergencyStart').value=s.emergencyStart; $('setInvestStart').value=s.investStart}
+    function saveSettings(){const s=state.settings; s.salary=Number($('setSalary').value||4000); s.expenseTarget=Number($('setExpenseTarget').value||1000); s.car=Number($('setCar').value||504); s.rent=Number($('setRent').value||500); s.emergencyStart=Number($('setEmergencyStart').value||0); s.investStart=Number($('setInvestStart').value||0); save(); renderAll(false); alert('已保存设置')}
+    function setPin(){const p=$('newPin').value.trim(); if(p.length<4)return alert('PIN 至少 4 位'); state.settings.pin=p; $('newPin').value=''; save(); alert('PIN 已启用，下次打开会要求解锁')}
+    function removePin(){state.settings.pin=''; save(); alert('已关闭 PIN')}
+    function exportData(){const data=JSON.stringify(state,null,2); navigator.clipboard?.writeText(data).then(()=>alert('备份 JSON 已复制到 clipboard')).catch(()=>{}); $('importBox').value=data}
+    function importData(){try{const obj=JSON.parse($('importBox').value); state={...structuredClone(DEFAULT),...obj}; save(); renderAll(true); alert('导入完成')}catch(e){alert('JSON 格式不正确')}}
+    function resetAll(){if(confirm('确定清空全部资料？')){localStorage.removeItem(KEY);location.reload()}}
+    function escapeHtml(str=''){return String(str).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+    init();
+  </script>
+</body>
+</html>
